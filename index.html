@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio & Resume - Retno Verawati</title>
+    <!-- Font Awesome untuk Icon Media Sosial & Checklist -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lilac-primary: #9d81ba; /* Warna lilac utama */
+            --lilac-dark: #7a5f97;    /* Warna lilac tua untuk hover */
+            --lilac-light: #f6f3f9;   /* Warna background super muda */
+            --text-dark: #343a40;
+            --text-muted: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Efek scroll halus saat menu diklik */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            display: flex;
+        }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        nav {
+            background-color: var(--lilac-primary);
+            width: 270px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            z-index: 100;
+        }
+
+        nav .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            margin-bottom: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            margin-bottom: 1rem;
+        }
+
+        nav ul li a {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        /* --- MAIN CONTENT AREA --- */
+        main {
+            margin-left: 270px;
+            width: calc(100% - 270px);
+            padding: 0 5rem;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        /* Menghilangkan garis bawah pada section terakhir */
+        section:last-child {
+            border-bottom: none;
+        }
+
+        /* --- TYPOGRAPHY & HEADINGS --- */
+        h1 {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        h1 span {
+            color: var(--lilac-primary);
+        }
+
+        h2 {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+        }
+
+        h3 {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .subheading {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        /* --- SECTIONS SPECIFIC --- */
+        
+        /* About */
+        .contact-info {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: none;
+            letter-spacing: 0.05rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info a {
+            color: var(--lilac-primary);
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: var(--lilac-dark);
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: #495057;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--lilac-primary);
+        }
+
+        /* Resume Item Structure (Experience & Education) */
+        .resume-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .resume-content {
+            max-width: 75%;
+        }
+
+        .resume-date {
+            min-width: 25%;
+            text-align: right;
+        }
+
+        .resume-date span {
+            font-size: 1.15rem;
+            color: var(--lilac-primary);
+            font-weight: 600;
+        }
+
+        /* Skills */
+        .dev-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-size: 3.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .dev-icons i:hover {
+            color: var(--lilac-primary);
+            transition: color 0.3s ease;
+        }
+
+        .fa-ul {
+            list-style: none;
+            margin-left: 2rem;
+        }
+
+        .fa-ul li {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .fa-ul li i {
+            color: var(--lilac-primary);
+            margin-right: 0.5rem;
+        }
+
+        /* --- RESPONSIVE LAYOUT (MOBILE) --- */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1.5rem;
+            }
+            nav .profile-img {
+                display: none;
+            }
+            nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            nav ul li {
+                margin-bottom: 0;
+            }
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 0 2rem;
+            }
+            section {
+                min-height: auto;
+                padding: 4rem 0;
+            }
+            h1 {
+                font-size: 4rem;
+            }
+            h2 {
+                font-size: 2.5rem;
+                margin-bottom: 2rem;
+            }
+            .resume-item {
+                flex-direction: column;
+            }
+            .resume-content {
+                max-width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            .resume-date {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigasi -->
+    <nav>
+        <img class="profile-img" src="fotoretno.jpeg" alt="Profile Picture">
+        <ul>
+            <li><a href="#about">Tentang Diri Saya</a></li>
+            <li><a href="#experience">Pengalaman Kerja</a></li>
+            <li><a href="#education">Pendidikan</a></li>
+            <li><a href="#skills">Kemampuan</a></li>
+            <li><a href="#interests">Hobi</a></li>
+            <li><a href="#awards">Penghargaan</a></li>
+        </ul>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main>
+        
+        <!-- 1. ABOUT SECTION -->
+        <section id="about">
+            <h1>Retno <span>Verawati</span></h1>
+            <div class="contact-info">
+                (0896-6271-5808) · 
+                <a href="mailto:name@retnoverawati234@gmail.com">retnoverawati234@gmail.com</a>
+            </div>
+            <p>
+                Saya lulusan dari SMK Al-Basyariah dengan jurusan Perkantoran dan Manajemen Bisnis. Di SMK saya mengikuti Pratik Kerja Lapangan
+
+                (PKL) di Dinas Pendidikan Kota Depok disana saya banyak belajar dari mulai membuat surat, mendata surat, mengindeks surat, serta mendisposisikan surat.
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </section>
+
+        <!-- 2. EXPERIENCE SECTION -->
+        <section id="experience">
+            <h2>Pengalaman Kerja</h2>
+            
+            <div class="resume-item">
+                <div class="resume-content">
+                    <h3>Volunteer Hari jadi Bogor 2025</h3>
+                    <div class="subheading">Panitia Acara di Yayasan Pena Foundation</div>
+                    <p>Saya membantu mempersiapkan acara yang akan dilaksanakan, membantu menawarkan beberapa produk ke konsumen, membuat laporan stock opname, dan membuat laporan keuangan.</p>
+                </div>
+                <div class="resume-date">
+                    <span>11 Juni - 26 Juli 2025 </span>
+                </div>
+            </div>
+
+            <div class="resume-item">
+                <div class="resume-content">
+                    <h3>Praktik Kerja Lapangan (PKL) Dinas Pendidikan Kota Depok</h3>
+                    <div class="subheading">Asisten Ajudan Kepala Dinas.</div>
+                    <p>Mencatat surat keluar dan masuk, membuat surat, mendata surat, mendisposisikan surat, memcatat agenda kepala dinas, membuat  laporan tamu dan mendokumentasikan.</p>
+                </div>
+                <div class="resume-date">
+                    <span>Juli - September 2024</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EDUCATION SECTION -->
+        <section id="education">
+            <h2>Pendidikan</h2>
+
+            <div class="resume-item">
+                <div class="resume-content">
+                    <h3>SMK Al - Basyariah</h3>
+                    <div class="subheading">Jurusan Manajemen Perkantoran Layanan Bisnis</div>
+                    <p><br></p>
+                </div>
+                <div class="resume-date">
+                    <span>2022 - 2025</span>
+                </div>
+            </div class="resume-content">
+            <h3> SMP Al - Basyariah</h3>
+            </div>
+            <div class="resume-date">
+                <span>2019 - 2022</h3>
+        </section>
+
+        <!-- 4. SKILLS SECTION -->
+        <section id="skills">
+            <h2>Kemampuan</h2>
+            <div class="subheading"></div>
+            
+            <!-- Grid Icon Teknologi -->
+            <div></i>
+            </div>
+
+            <div class="subheading">Kemampuan</div>
+            <ul class="fa-ul">
+                <li><i class="fas fa-check"></i> Microsoft Word</li>
+                <li><i class="fas fa-check"></i> Microsoft Excel</li>
+                <li><i class="fas fa-check"></i> Penyusunan laporan Keuangan</li>
+                <li><i class="fas fa-check"></i> Administrasi Dokumen</li>
+                <li><i class="fas fa-check"></i> Komunikasi yang baik</li>
+                <li><i class="fas fa-check"></i> Public Speaking yang baik</li>
+                <li><i class="fas fa-check"></i> Mudah beradaptasi</li>
+            </ul>
+        </section>
+
+        <!-- 5. INTERESTS SECTION -->
+        <section id="interests">
+            <h2>Hobi</h2>
+            <p>Selain itu saya juga suka meluangkan waktu untuk berlari atau berenang, atau saya bisa menghabiskan waktu hanya untuk memasak, masakan yang saya ingin coba ataupun membuat kue yang sedang saya inginkan.</p>
+            <br>
+            <p></p>
+        </section>
+
+        <!-- 6. AWARDS SECTION -->
+        <section id="awards">
+            <h2>Penghargaan & Sertifikasi</h2>
+            <ul class="fa-ul">
+                <li><i class="fas fa-trophy"></i> Sertifikat Praktik Kerja Lapangan (PKL)</li>
+                <li><i class="fas fa-trophy"></i> Sertifikat Company Visit di Bursa Efek Indonesia (PT IDX 2026) </li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+</html>
