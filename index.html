@@ -60,6 +60,11 @@
             margin-bottom: 2rem;
         }
 
+        img{
+            max-width:100%;
+            height:auto;
+        }
+
         nav ul {
             list-style: none;
             text-align: center;
@@ -254,55 +259,121 @@
         }
 
         /* --- RESPONSIVE LAYOUT (MOBILE) --- */
-        @media (max-width: 992px) {
-            body {
-                flex-direction: column;
-            }
-            nav {
-                width: 100%;
-                height: auto;
-                position: relative;
-                padding: 1.5rem;
-            }
-            nav .profile-img {
-                display: none;
-            }
-            nav ul {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
-            nav ul li {
-                margin-bottom: 0;
-            }
-            main {
-                margin-left: 0;
-                width: 100%;
-                padding: 0 2rem;
-            }
-            section {
-                min-height: auto;
-                padding: 4rem 0;
-            }
-            h1 {
-                font-size: 4rem;
-            }
-            h2 {
-                font-size: 2.5rem;
-                margin-bottom: 2rem;
-            }
-            .resume-item {
-                flex-direction: column;
-            }
-            .resume-content {
-                max-width: 100%;
-                margin-bottom: 0.5rem;
-            }
-            .resume-date {
-                text-align: left;
-            }
-        }
+       @media (max-width:768px){
+
+    nav{
+        width:100%;
+        height:auto;
+        position:relative;
+        padding:15px;
+    }
+
+    nav .profile-img{
+        display:block;
+        width:120px;
+        height:120px;
+        margin-bottom:15px;
+    }
+
+    nav ul{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:8px;
+    }
+
+    nav ul li{
+        margin:0;
+    }
+
+    nav ul li a{
+        font-size:16px;
+    }
+
+    main{
+        margin-left:0;
+        width:100%;
+        padding:20px;
+    }
+
+    section{
+        min-height:auto;
+        padding:40px 0;
+    }
+
+    h1{
+        font-size:48px;
+    }
+
+    h2{
+        font-size:34px;
+    }
+
+    h3{
+        font-size:24px;
+    }
+
+    p{
+        font-size:16px;
+    }
+
+    .resume-item{
+        display:block;
+    }
+
+    .resume-content,
+    .resume-date{
+        width:100%;
+        max-width:100%;
+        text-align:left;
+    }
+
+    .resume-date{
+        margin-top:10px;
+        margin-bottom:20px;
+    }
+
+    .social-icons{
+        flex-wrap:wrap;
+    }
+
+    .social-icons a{
+        width:50px;
+        height:50px;
+    }
+
+}
+
+@media (max-width:480px){
+
+    h1{
+        font-size:36px;
+    }
+
+    h2{
+        font-size:28px;
+    }
+
+    .contact-info{
+        font-size:18px;
+        word-break:break-word;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    nav ul li{
+        width:100%;
+    }
+
+    nav ul li a{
+        display:block;
+        padding:8px;
+    }
+
+}
     </style>
 </head>
 <body>
@@ -327,19 +398,30 @@
         <section id="about">
             <h1>Retno <span>Verawati</span></h1>
             <div class="contact-info">
-                (0896-6271-5808) · 
-                <a href="mailto:name@retnoverawati234@gmail.com">retnoverawati234@gmail.com</a>
-            </div>
+
+    <a href="https://wa.me/6289662715808" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        +62 896-6271-5808
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="mailto:retnoverawati234@gmail.com">
+        <i class="fas fa-envelope"></i>
+        retnoverawati234@gmail.com
+    </a>
+
+</div>
             <p>
                 Saya lulusan dari SMK Al-Basyariah dengan jurusan Perkantoran dan Manajemen Bisnis. Di SMK saya mengikuti Pratik Kerja Lapangan
 
                 (PKL) di Dinas Pendidikan Kota Depok disana saya banyak belajar dari mulai membuat surat, mendata surat, mengindeks surat, serta mendisposisikan surat.
             </p>
             <div class="social-icons">
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.linkedin.com/in/retno-verawati-9b45023b6/"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://vt.tiktok.com/ZSCvfH6GX/"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/rtnnoo?igsh=MTE2ZTJ6OWQxb3l0cg=="><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/6289662715808"><i class="fab fa-whatsapp"></i></a>
             </div>
         </section>
 
@@ -372,23 +454,32 @@
 
         <!-- 3. EDUCATION SECTION -->
         <section id="education">
-            <h2>Pendidikan</h2>
+    <h2>Pendidikan</h2>
 
-            <div class="resume-item">
-                <div class="resume-content">
-                    <h3>SMK Al - Basyariah</h3>
-                    <div class="subheading">Jurusan Manajemen Perkantoran Layanan Bisnis</div>
-                    <p><br></p>
-                </div>
-                <div class="resume-date">
-                    <span>2022 - 2025</span>
-                </div>
-            </div class="resume-content">
-            <h3> SMP Al - Basyariah</h3>
+    <div class="resume-item">
+        <div class="resume-content">
+            <h3>SMK Al-Basyariah</h3>
+            <div class="subheading">
+                Jurusan Manajemen Perkantoran dan Layanan Bisnis
             </div>
-            <div class="resume-date">
-                <span>2019 - 2022</h3>
-        </section>
+        </div>
+
+        <div class="resume-date">
+            <span>2022 - 2025</span>
+        </div>
+    </div>
+
+    <div class="resume-item">
+        <div class="resume-content">
+            <h3>SMP Al-Basyariah</h3>
+        </div>
+
+        <div class="resume-date">
+            <span>2019 - 2022</span>
+        </div>
+    </div>
+
+</section>
 
         <!-- 4. SKILLS SECTION -->
         <section id="skills">
